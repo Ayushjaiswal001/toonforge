@@ -1,0 +1,27 @@
+[project]
+name = "toonforge"
+version = "0.1.0"
+description = "Automated cartoon pipeline. Stage 1: the Story Brain (prompt -> storyboard)."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "ayushjaiswal1204@gmail.com" }]
+dependencies = [
+    "requests>=2.32",
+    "click>=8.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-mock>=3.12"]
+
+[project.scripts]
+toonforge = "toonforge.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["toonforge*"]
+
+[tool.pytest.ini_options]
+markers = ["integration: hits the real Gemini API (needs GEMINI_API_KEY)"]
